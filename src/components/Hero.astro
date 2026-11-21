@@ -179,14 +179,21 @@ const socials = [
   const path = text?.querySelector('textPath');
   const ring = document.querySelector<SVGPathElement>('#badge-circle');
   if (text && path && ring) {
-    document.fonts.ready.then(() => {
+    const fit = () => {
+      const length = ring.getTotalLength();
       path.removeAttribute('textLength');
       path.removeAttribute('lengthAdjust');
       const size = parseFloat(text.getAttribute('font-size')!);
       const natural = text.getComputedTextLength();
       // Unidades del viewBox: no cambia con el tamaño en pantalla, solo con la fuente
-      if (natural > 0) text.setAttribute('font-size', String((size * ring.getTotalLength()) / natural));
-    });
+      if (natural > 0) text.setAttribute('font-size', String((size * length) / natural));
+      // Cierre garantizado: si la medición quedó corrida, textLength absorbe la diferencia y nunca se superpone
+      path.setAttribute('textLength', String(length));
+      path.setAttribute('lengthAdjust', 'spacing');
+    };
+    // fonts.ready puede resolverse antes de que la fuente empiece a bajar (mide con system-ui y después desborda).
+    // fonts.load fuerza la descarga y espera a esa fuente puntual; si falla, igual ajusta con la que haya
+    document.fonts.load(`800 11px 'Bricolage Grotesque Variable'`, path.textContent ?? '').then(fit, fit);
   }
 </script>
 
