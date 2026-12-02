@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-/* Bricolage Grotesque variable (peso 200-800), autoalojada: ~41 KB el subset latino, sin servicios externos */
-@import '@fontsource-variable/bricolage-grotesque';
+/* Schibsted Grotesk variable (peso 400-900), autoalojada, sin servicios externos */
+@import '@fontsource-variable/schibsted-grotesk';
 /* Kalam 700: manuscrita de imprenta para celulares y Mac, que no traen Segoe Print (solo se descarga si hace falta) */
 @import '@fontsource/kalam/latin-700.css';
 
@@ -15,12 +15,13 @@
   --color-ink: #400007; /* Charred Brown: fondo base */
   --color-wine: #59000f; /* Saving Light: secciones alternas */
   --color-brown: #753707; /* Tostado (primera paleta): reemplaza a Terrarium. crema 7.7:1, blanco 9.1:1 */
+  --color-berry: #913137; /* Frambuesa (paleta de otoño): botones del hero, Ver proyecto y play. blanco 7.8:1 */
   --color-gravel: #b7896c;
   --color-sand: #e3cfc2; /* Rosa arena: Sweet Cream + Red Gravel. Fondo de Quién soy (ink 11.4:1, wine 9.8:1) */
   --color-cream: #f0eae7; /* Sweet Cream: texto y superficies claras (polaroids) */
 
-  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-body: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-display: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-body: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   /* Manuscrita: saludo y botones del hero. Segoe Print en Windows; en el resto, Kalam autoalojada.
      Sin "cursive" genérica: en celulares cae en una letra de caligrafía con trazos unidos */
   --font-hand: 'Segoe Print', 'Kalam', 'Comic Sans MS', sans-serif;

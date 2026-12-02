@@ -115,19 +115,20 @@ const socials = [
       >
         <svg viewBox="0 0 120 120" class="badge-ring absolute inset-0 size-full" focusable="false">
           <defs>
-            <path id="badge-circle" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"></path>
+            <path id="badge-circle" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"></path>
           </defs>
           <!-- xml:space="preserve": respeta los dobles espacios alrededor del "·" (SVG los colapsa a uno).
-               textLength es solo el respaldo sin JS; el script de abajo ajusta el tamaño a la fuente real -->
+               Todo fijo, sin JS: el círculo (radio 43) mide 270 y el texto ~269 con esta letra, así da una vuelta justa.
+               Si cambia el texto del sello o la fuente, ajustar el radio para que el largo del círculo siga al del texto.
+               textLength es el seguro: con una fuente de respaldo más ancha comprime en vez de pisarse -->
           <text
-            data-badge-text
             xml:space="preserve"
-            font-size="11"
-            font-weight="800"
-            letter-spacing="0.04em"
+            font-size="8.2"
+            font-weight="700"
+            letter-spacing="0.1em"
             class="fill-ink"
-            font-family="'Bricolage Grotesque Variable',system-ui,sans-serif"
-          ><textPath href="#badge-circle" textLength="283" lengthAdjust="spacing">{hero.badge}</textPath></text>
+            font-family="'Schibsted Grotesk Variable',system-ui,sans-serif"
+          ><textPath href="#badge-circle" textLength="270" lengthAdjust="spacing">{hero.badge}</textPath></text>
         </svg>
         <ClapperLottie class="absolute left-1/2 top-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2" />
       </div>
@@ -142,7 +143,7 @@ const socials = [
         {hero.greeting}
       </p>
       <h1
-        class="hero-in font-display font-extrabold uppercase leading-[0.86] tracking-tight text-cream [font-size:clamp(2.6rem,19vw,5.75rem)] sm:[font-size:clamp(4rem,14vw,8rem)] land:[font-size:clamp(2.5rem,8.5vw,4.5rem)] lg:[font-size:clamp(3.25rem,min(11.5vw,14svh),10.5rem)]"
+        class="hero-in font-display font-extrabold uppercase leading-[0.86] tracking-tight text-cream [font-size:clamp(2.6rem,17vw,5.75rem)] sm:[font-size:clamp(4rem,14vw,8rem)] land:[font-size:clamp(2.5rem,8.5vw,4.5rem)] lg:[font-size:clamp(3.25rem,min(11.5vw,14svh),10.5rem)]"
         style="--d:80ms"
       >
         <span class="block land:inline">{first}</span> <span class="block land:inline">{rest.join(' ')}</span>
@@ -151,7 +152,7 @@ const socials = [
 
     <div class="relative z-10 order-3 mt-10 land:col-start-1 land:row-start-2 land:mt-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start lg:pb-4">
       <ul
-        class="hero-in flex flex-col items-start gap-1 font-display text-2xl font-extrabold leading-tight text-gravel sm:text-3xl lg:mt-4 lg:gap-1 lg:[font-size:clamp(1.75rem,4.6svh,2.75rem)]"
+        class="hero-in flex flex-col items-start gap-1 font-display text-2xl font-extrabold leading-tight text-[#dd8d5f] sm:text-3xl lg:mt-4 lg:gap-1 lg:[font-size:clamp(1.75rem,4.6svh,2.75rem)]"
         style="--d:160ms"
       >
         {hero.roles.map((r) => <li>{r}</li>)}
@@ -170,32 +171,6 @@ const socials = [
     </div>
   </div>
 </section>
-
-<script>
-  // Rueda del sello: en vez de forzar el texto al largo del círculo (en celular eso comprimía el espaciado),
-  // mide el ancho real con la fuente ya cargada y escala la letra para que el texto dé una vuelta justa.
-  // Así el espacio entre letras y alrededor del "·" queda igual en cualquier pantalla y con cualquier fuente.
-  const text = document.querySelector<SVGTextElement>('[data-badge-text]');
-  const path = text?.querySelector('textPath');
-  const ring = document.querySelector<SVGPathElement>('#badge-circle');
-  if (text && path && ring) {
-    const fit = () => {
-      const length = ring.getTotalLength();
-      path.removeAttribute('textLength');
-      path.removeAttribute('lengthAdjust');
-      const size = parseFloat(text.getAttribute('font-size')!);
-      const natural = text.getComputedTextLength();
-      // Unidades del viewBox: no cambia con el tamaño en pantalla, solo con la fuente
-      if (natural > 0) text.setAttribute('font-size', String((size * length) / natural));
-      // Cierre garantizado: si la medición quedó corrida, textLength absorbe la diferencia y nunca se superpone
-      path.setAttribute('textLength', String(length));
-      path.setAttribute('lengthAdjust', 'spacing');
-    };
-    // fonts.ready puede resolverse antes de que la fuente empiece a bajar (mide con system-ui y después desborda).
-    // fonts.load fuerza la descarga y espera a esa fuente puntual; si falla, igual ajusta con la que haya
-    document.fonts.load(`800 11px 'Bricolage Grotesque Variable'`, path.textContent ?? '').then(fit, fit);
-  }
-</script>
 
 <style>
   /* Luz cálida detrás del retrato + grano claro liviano (tile pequeño, sin filtro a pantalla completa) */

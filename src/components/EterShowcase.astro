@@ -40,7 +40,7 @@ const total = s.items.length;
               data-id={it.youtubeId}
               data-title={it.title}
               aria-label={`${s.play}: ${it.title}`}
-              class="relative block h-full w-full overflow-hidden bg-ink focus-visible:outline-offset-[-3px]"
+              class="group/play relative block h-full w-full overflow-hidden bg-ink focus-visible:outline-offset-[-3px]"
             >
               <!-- maxresdefault (1280x720, 16:9 sin franjas). Si el video no la tiene (YouTube responde 404 con una imagen gris de 120 px),
                      se usa sddefault (640x480, con franjas negras que .thumb-sd recorta en pantallas angostas). -->
@@ -55,8 +55,9 @@ const total = s.items.length;
                 class="skeleton h-full w-full object-cover"
               />
               <span class="absolute inset-0 flex items-center justify-center pb-(--bar-h)" aria-hidden="true">
-                <span class="flex size-10 items-center justify-center rounded-full bg-wine text-cream sm:size-12 lg:size-14">
-                  <svg viewBox="0 0 24 24" class="size-5 sm:size-6 lg:size-7" fill="currentColor">
+                <!-- Mismo lenguaje que "Ver proyecto" y las píldoras del hero: tostado, aro blanco y sombra; en hover se llena en crema -->
+                <span class="flex size-12 items-center justify-center rounded-full bg-berry text-white ring-2 ring-white/70 shadow-[0_10px_24px_-8px_rgb(0_0_0/0.8)] transition-[background-color,color,scale] group-hover/play:scale-105 group-hover/play:bg-cream group-hover/play:text-ink motion-reduce:transition-none sm:size-14 lg:size-16">
+                  <svg viewBox="0 0 24 24" class="ml-0.5 size-6 sm:size-7 lg:size-8" fill="currentColor">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </span>
