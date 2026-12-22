@@ -40,7 +40,7 @@ export const about = {
 
 export const goal = {
   title: 'Hacia dónde voy',
-  text: 'No tengo todas las respuestas sobre lo que se viene, pero sí muchas ganas de seguir aprendiendo y descubriendo nuevas oportunidades.',
+  text: 'No tengo todas las respuestas sobre lo que vendrá este 2027, pero sí muchas ganas de seguir aprendiendo y descubriendo nuevas oportunidades.',
 };
 
 export type Project = {
@@ -93,7 +93,7 @@ export const journey = {
       title: 'Escuela de Comunicación Eter',
       tag: 'Desde 2024',
       paragraphs: [
-        'En 2024 me animé a formarme mientras trabajaba: inicié la carrera de Periodismo y Producción de Contenidos y este año realicé el curso de Producción Audiovisual, ambos en Eter. Ahí descubrí que lo mío era producir.',
+        'En 2024 me animé a formarme mientras trabajaba: inicié la carrera de Periodismo y Producción de Contenidos y en 2026 realicé el curso de Producción Audiovisual, ambos en Eter. Ahí descubrí que lo mío era producir contenidos.',
       ],
     },
     {
@@ -101,7 +101,7 @@ export const journey = {
       title: 'Seminario de producción de stream y podcast',
       tag: '14 Nov 2026',
       paragraphs: [
-        'Realicé el Seminario intensivo de producción de stream y podcast, trabajé en un grupo hermoso y armamos juntas “Una copita más”, streaming de charla entre mujeres y copitas de vino.',
+        'Realicé el Seminario intensivo de producción de stream y podcast donde me desempeñé como productora digital, trabajé con un grupo hermoso y armamos juntas “Una copita más”, streaming de charla entre mujeres y copitas de vino.',
       ],
     },
   ] satisfies Project[],
