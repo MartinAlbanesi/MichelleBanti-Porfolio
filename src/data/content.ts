@@ -13,7 +13,7 @@ export const hero = {
   cv: 'Ver CV',
   roles: ['Periodista y productora'],
   tagline:
-    'Soy una pensadora multitasking, me encanta ordenar ideas hasta que se vuelven proyectos, produzco, aprendo y organizo para que se vuelvan realizables.',
+    'Soy una pensadora multitasking, me encanta ordenar ideas hasta que se vuelven proyectos, aprendo y planifico para que se vuelvan realizables.',
   badge: 'PERIODISMO DIGITAL  ·  PRODUCCIÓN AUDIOVISUAL  ·  ',
   photoAlt: 'Michelle sacándose una selfie con palo de selfie, sonriendo, sobre un fondo beige.',
 };
@@ -23,8 +23,8 @@ export const about = {
     title: 'Quién soy',
     paragraphs: [
       '**Soy perseverante, curiosa, organizada y sociable.** Me gusta motivar y sumar gente a las ideas, disfruto compartir todo lo que aprendo para ayudar a quien sea.',
-      'Tengo 26 años, este año me recibo de **Periodista y productora de contenidos** en Eter. **LUZU** fue mi inspiración: verlos despertó mi interés por la comunicación digital.',
-      'En 2022 inicié como **CM**  y descubrí que lo mío no era solo administrar cuentas en redes, entonces busqué mi rumbo...',
+      'Tengo 26 años, me recibí de **Periodista y productora de contenidos** en Eter.',
+      'En 2022 inicié como **CM** de emprendimientos y descubrí que lo mío no era solo administrar cuentas en redes, quería algo más, entonces busqué mi propio rumbo.',
 
     ],
     // Una por foto de la pila (mismo orden que en About.astro)
@@ -61,8 +61,8 @@ export const now = {
       title: 'BANCA PRODUCCIONES',
       url: 'https://www.instagram.com/bancaproducciones/',
       paragraphs: [
-        'Actualmente trabajo en BANCA Producciones, la productora de eventos que armé junto a mi socio.',
-        'Me ocupo de pensar las fiestas, armar la convocatoria de artistas, equipo técnico, del contacto con los espacios y de la comunicación en redes.',
+        'Actualmente trabajo en BANCA Producciones, la productora de eventos que tengo junto a mi socio.',
+        'Me ocupo de pensar las fiestas, crear el moodboard, armar la convocatoria de artistas, contacto con el equipo técnico y de la comunicación en redes.',
       ],
     },
     {
