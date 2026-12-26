@@ -65,21 +65,24 @@ export const now = {
         'Me ocupo de pensar las fiestas, crear el moodboard, armar la convocatoria de artistas, contacto con el equipo técnico y de la comunicación en redes.',
       ],
     },
-    {
-      id: 'teatro',
-      title: 'LAS MARIPOSAS DE LA OSCURIDAD',
-      url: 'https://www.instagram.com/lasmariposasdelaoscuridad/',
-      paragraphs: [
-        'Soy directora de producción de la obra de teatro el último sueño de la confederación',
-        'Me encargo de organizar las funciones, definir la estrategia de entradas, pagos, casting de artistas y la coordinación del equipo.',
-      ],
-    },
   ] satisfies Project[],
 };
 
-export const journey = {
-  title: 'Mi recorrido',
+export const experience = {
+  title: 'Mi experiencia',
+  playVideo: 'Reproducir video de MercadoLibre',
+  goToPhoto: 'Ver foto',
+  brandsLabel: 'Marcas con las que trabajé',
+  brands: ['Deporfan', 'Fiori Calzature', 'Justa Sport', 'Conexionce'],
   projects: [
+    {
+      id: 'teatro',
+      title: 'LAS MARIPOSAS DE LA OSCURIDAD',
+      paragraphs: [
+        'Fui directora de producción de la obra de teatro el último sueño de la confederación',
+        'Me encargué de organizar las funciones, definir la estrategia de entradas, pagos, casting de artistas y la coordinación del equipo.',
+      ],
+    },
     {
       id: 'mercadolibre',
       title: 'MercadoLibre',
@@ -88,20 +91,26 @@ export const journey = {
         'Fui Ecommerce Manager en MercadoLibre entre 2022 y 2026, trabajando en tareas de gestión y ejecución dentro de la plataforma. En esos años trabajé en ecommerce y marketing para marcas de indumentaria, calzado y tecnología y aprendí a mirar el contenido desde el lado del público: qué hace que alguien se detenga, confíe y decida.',
       ],
     },
-    {
-      id: 'eter',
-      title: 'Escuela de Comunicación Eter',
-      tag: 'Desde 2024',
-      paragraphs: [
-        'En 2024 me animé a formarme mientras trabajaba: inicié la carrera de Periodismo y Producción de Contenidos y en 2026 realicé el curso de Producción Audiovisual, ambos en Eter. Ahí descubrí que lo mío era producir contenidos.',
-      ],
-    },
+  ] satisfies Project[],
+};
+
+export const education = {
+  title: 'Mi formación',
+  projects: [
     {
       id: 'seminario',
       title: 'Seminario de producción de stream y podcast',
       tag: '14 Nov 2026',
       paragraphs: [
         'Realicé el Seminario intensivo de producción de stream y podcast donde me desempeñé como productora digital, trabajé con un grupo hermoso y armamos juntas “Una copita más”, streaming de charla entre mujeres y copitas de vino.',
+      ],
+    },
+    {
+      id: 'eter',
+      title: 'Escuela de Comunicación Eter',
+      tag: 'Desde 2024',
+      paragraphs: [
+        'En 2024 me animé a formarme mientras trabajaba: inicié la carrera de Periodismo y Producción de Contenidos y en 2026 realicé el curso de Producción Audiovisual, ambos en Eter. Ahí descubrí que lo mío era producir contenidos.',
       ],
     },
   ] satisfies Project[],

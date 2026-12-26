@@ -37,7 +37,7 @@ Name: Michelle Banti. Voice: close, personal and creative, first person. Persona
 
 ## Evidence on Hand
 
-Photos (`src/assets/hero-selfie.jpeg`, `sobre-mi-selfie.jpeg`, two 2023 photos with a camera, project not confirmed), three ETER videos (`Streaming producción`, `streaming por.si.o.por.no`, `Adolescencia Cobertura`, pending YouTube upload), a moodboard PDF (project not confirmed). Now on the site: BANCA, theatre, MercadoLibre, ETER, the stream and podcast seminar (Resumido, 14 Nov 2026, where her group made "Una copita más") and "Quién soy" photos. The downloadable CV is `public/cv-michelle-banti.pdf`. Absent, and not to be invented: the TENT clip, metrics, testimonials and client names.
+Photos (`src/assets/hero-selfie.jpeg`, `sobre-mi-selfie.jpeg`, two 2023 photos with a camera, project not confirmed), three ETER videos (`Streaming producción`, `streaming por.si.o.por.no`, `Adolescencia Cobertura`, pending YouTube upload), a moodboard PDF (project not confirmed). Now on the site: BANCA, theatre, MercadoLibre, ETER, the stream and podcast seminar (Resumido, 14 Nov 2026, where her group made "Una copita más") and "Quién soy" photos. The downloadable CV is `public/cv-michelle-banti.pdf`. Absent, and not to be invented: the TENT clip, metrics, testimonials and client names other than the four MercadoLibre brands on the site.
 
 ## Product Principles
 

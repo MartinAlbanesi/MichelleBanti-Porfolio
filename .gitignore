@@ -25,6 +25,7 @@ pnpm-debug.log*
 
 # Original media (too large for git)
 src/assets/*.mp4
+src/assets/MELI/3-meli.mp4
 src/assets/*.pdf
 
 .screenshots/

@@ -1,7 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import camara from '../assets/MELI/1-meli.jpg';
-import experience from '../assets/MELI/2-meli.jpeg';
+import cartel from '../assets/MELI/2-meli.jpeg';
+import meliVideo from '../assets/MELI/3-meli-web.mp4';
+import meliPoster from '../assets/MELI/3-meli-poster.jpg';
+import teatroElenco from '../assets/TEATRO/1-teatro.jpeg';
+import teatroEscenario from '../assets/TEATRO/4-teatro.jpeg';
 import eterStream from '../assets/ETER/1-eter.jpeg';
 import eterSelfie from '../assets/ETER/2-eter.jpeg';
 import eterEstudio from '../assets/ETER/3-eter.jpeg';
@@ -9,10 +13,13 @@ import resu1 from '../assets/hacia-donde-voy/seminario/1-RESU.jpg';
 import resu2 from '../assets/hacia-donde-voy/seminario/2-RESU.jpg';
 import resu3 from '../assets/hacia-donde-voy/seminario/3-RESU.jpg';
 import resu4 from '../assets/hacia-donde-voy/seminario/4-RESU.jpg';
-import { journey } from '../data/content';
+import { education, experience } from '../data/content';
 import EterShowcase from './EterShowcase.astro';
+import SectionHeading from './SectionHeading.astro';
 
-const [ml, eter, seminar] = journey.projects;
+const [teatro, ml] = experience.projects;
+const [seminar, eter] = education.projects;
+const poster = await getImage({ src: meliPoster, width: 720, quality: 72 });
 const seminarPhotos = [
   { src: resu1, pos: '50% 50%', alt: 'Michelle sonríe con la credencial del seminario en la mano' },
   { src: resu2, pos: '50% 50%', alt: 'Michelle, de espaldas, filma con el celular en un estabilizador dentro del estudio de Resumido' },
@@ -23,13 +30,17 @@ const seminarPhotos = [
 const [seminarWide] = seminarPhotos.splice(2, 1);
 const seminarRest = seminarPhotos;
 
+const teatroPhotos = [
+  { src: teatroElenco, alt: 'Elenco de la obra posando en una galería de paredes amarillas' },
+  { src: teatroEscenario, alt: 'Elenco de la obra, con vestuario de época, sobre el escenario de un teatro' },
+];
 const meliPhotos = [
   {
     src: camara,
-    pos: '30% 40%',
+    pos: '10% 40%',
     alt: 'Michelle sacando una foto con una cámara réflex, con una campera roja y blanca, rodeada de cajas.',
   },
-  { src: experience, pos: '70% 50%', alt: "Michelle posando frente al cartel de MercadoLibre Experience '25." },
+  { src: cartel, pos: '85% 50%', alt: "Michelle posando frente al cartel de MercadoLibre Experience '25." },
 ];
 const eterPhotos = [
   {
@@ -46,95 +57,156 @@ const eterPhotos = [
 ];
 ---
 
-<!-- Un bloque por etapa, texto + medio, alternando de lado en escritorio. Celular: pila (texto, luego medio).
-     Fotos siempre en 4:5 (su proporción natural de retrato), nunca apaisadas. -->
-<div class="grid grid-cols-6 gap-4 lg:grid-cols-12 lg:gap-7">
-  <article id={ml.id} class="tile tile-dark col-span-6 lg:col-span-5">
-    <h3 class="title">{ml.title}</h3>
-    <p class="rule">{ml.tag}</p>
-    <div class="body">
-      {ml.paragraphs.map((p) => (
-        <p>{p}</p>
-      ))}
-    </div>
-  </article>
-  <div class="col-span-6 grid grid-cols-2 gap-4 lg:col-span-7 lg:gap-7">
-  {meliPhotos.map((p) => (
-    <button type="button" class="pic zoomable skeleton" aria-label="Ampliar foto">
-      <Image
-        src={p.src}
-        alt={p.alt}
-        widths={[320, 480, 720, 1080]}
-        quality={72}
-        sizes="(min-width: 1024px) 26vw, 45vw"
-        style={`object-position:${p.pos}`}
-      />
-    </button>
-  ))}
-  </div>
+<!-- "Mi experiencia" y "Mi formación" comparten un solo degradado, que termina en el ink de "Hacia dónde voy".
+     Un bloque por etapa, texto + medio. Celular: pila (texto, luego medio). -->
+<div class="bg-[linear-gradient(to_bottom,#7a1420,var(--color-wine)_45%,var(--color-ink))]">
+  <section id="experiencia" aria-labelledby="experiencia-titulo" class="mx-auto max-w-7xl px-4 pb-6 pt-6 md:pb-8 md:pt-8 lg:px-8">
+    <SectionHeading id="experiencia-titulo" title={experience.title} />
+    <div class="mt-6 grid grid-cols-6 gap-4 lg:grid-cols-12 lg:gap-7">
+      <!-- Card + dos medios verticales iguales; MercadoLibre va espejado en escritorio (medios a la izquierda).
+           Celular: card y las dos fotos lado a lado -->
+      <article id={teatro.id} class="on-light tile tile-light col-span-6 lg:col-span-5">
+        <h3 class="title">{teatro.title}</h3>
+        <div class="body">
+          {teatro.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </article>
+      <div class="pair col-span-6 grid-cols-2 lg:col-span-7">
+        {teatroPhotos.map((p) => (
+          <button type="button" class="pic teatro-pic zoomable skeleton" aria-label="Ampliar foto">
+            <Image
+              src={p.src}
+              alt={p.alt}
+              widths={[320, 480, 720, 960]}
+              quality={72}
+              sizes="(min-width: 1024px) 27vw, 46vw"
+            />
+          </button>
+        ))}
+      </div>
 
-  <!-- Eter: video a la izquierda en escritorio (alterna con MercadoLibre); en celular, texto primero -->
-  <article id={eter.id} class="on-light tile tile-light col-span-6 lg:order-2 lg:col-span-5">
-    <h3 class="title">{eter.title}</h3>
-    <p class="rule">{eter.tag}</p>
-    <div class="body">
-      {eter.paragraphs.map((p) => (
-        <p>{p}</p>
-      ))}
+      <article id={ml.id} class="tile tile-dark col-span-6 flex flex-col lg:order-2 lg:col-span-5">
+        <h3 class="title">{ml.title}</h3>
+        <p class="rule">{ml.tag}</p>
+        <div class="body">
+          {ml.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+        <div class="brands">
+          <p id="marcas">{experience.brandsLabel}</p>
+          <ul aria-labelledby="marcas">
+            {experience.brands.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+      <!-- Fotos y video (al medio, junto a la card) en dos marcos 9:16 iguales, la proporción del video, así se ve entero.
+           Celular: apilados a todo el ancho, con las fotos en 4:5 -->
+      <div class="pair col-span-6 sm:grid-cols-2 lg:order-1 lg:col-span-7">
+        <div class="cycle" data-cycle>
+          {meliPhotos.map((p, i) => (
+            <button type="button" class="pic zoomable skeleton" data-on={i === 0 ? '' : undefined} aria-label="Ampliar foto">
+              <Image
+                src={p.src}
+                alt={p.alt}
+                widths={[320, 480, 720, 1080]}
+                quality={72}
+                sizes="(min-width: 1024px) 27vw, (min-width: 640px) 46vw, 95vw"
+                style={`object-position:${p.pos}`}
+              />
+            </button>
+          ))}
+          <div class="dots">
+            {meliPhotos.map((_, i) => (
+              <button type="button" class="dot" aria-label={`${experience.goToPhoto} ${i + 1} de ${meliPhotos.length}`} aria-current={i === 0 ? 'true' : 'false'}>
+                <span><i></i></span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="video" data-video>
+          <video src={meliVideo} poster={poster.src} width="720" height="1280" preload="none" playsinline controls></video>
+          <button type="button" class="group/play video-play" aria-label={experience.playVideo} hidden>
+            <span class="flex size-14 items-center justify-center rounded-full bg-berry text-white ring-2 ring-white/70 shadow-[0_10px_24px_-8px_rgb(0_0_0/0.8)] transition-[background-color,color,scale] group-hover/play:scale-105 group-hover/play:bg-cream group-hover/play:text-ink motion-reduce:transition-none lg:size-16">
+              <svg viewBox="0 0 24 24" class="ml-0.5 size-7 lg:size-8" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
-  </article>
-  <div class="tile tile-video col-span-6 flex lg:order-1 lg:col-span-7">
-    <EterShowcase />
-  </div>
-  {eterPhotos.map((p) => (
-    <button type="button" class="pic zoomable skeleton col-span-2 lg:order-3 lg:col-span-4" aria-label="Ampliar foto">
-      <Image
-        src={p.src}
-        alt={p.alt}
-        widths={[320, 480, 640, 1080]}
-        quality={72}
-        sizes="(min-width: 1024px) 30vw, 30vw"
-        style={`object-position:${p.pos}`}
-      />
-    </button>
-  ))}
+  </section>
 
-  <!-- Seminario: fila 1, card oscura + la foto del estudio apaisada (más ancha); fila 2, las otras tres en 4:5,
-       igual que las de Eter. En celular: card, foto apaisada y las tres en fila -->
-  <article id={seminar.id} class="tile tile-dark col-span-6 lg:order-4 lg:col-span-5">
-    <h3 class="title">{seminar.title}</h3>
-    <p class="rule">{seminar.tag}</p>
-    <div class="body">
-      {seminar.paragraphs.map((p) => (
-        <p>{p}</p>
+  <section id="formacion" aria-labelledby="formacion-titulo" class="mx-auto max-w-7xl px-4 pb-6 pt-8 md:pb-8 md:pt-12 lg:px-8">
+    <SectionHeading id="formacion-titulo" title={education.title} />
+    <div class="mt-6 grid grid-cols-6 gap-4 lg:grid-cols-12 lg:gap-7">
+      <!-- Seminario: fila 1, card oscura + la foto del estudio apaisada (más ancha); fila 2, las otras tres en 4:5,
+           igual que las de Eter. En celular: card, foto apaisada y las tres en fila -->
+      <article id={seminar.id} class="tile tile-dark col-span-6 lg:col-span-5">
+        <h3 class="title">{seminar.title}</h3>
+        <p class="rule">{seminar.tag}</p>
+        <div class="body">
+          {seminar.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </article>
+      <button type="button" class="pic wide-pic zoomable skeleton col-span-6 lg:col-span-7" aria-label="Ampliar foto">
+        <Image
+          src={seminarWide.src}
+          alt={seminarWide.alt}
+          widths={[480, 720, 1080, 1440]}
+          quality={72}
+          sizes="(min-width: 1024px) 55vw, 95vw"
+          style={`object-position:${seminarWide.pos}`}
+        />
+      </button>
+      {seminarRest.map((p) => (
+        <button type="button" class="pic zoomable skeleton col-span-2 lg:col-span-4" aria-label="Ampliar foto">
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={[320, 480, 640, 1080]}
+            quality={72}
+            sizes="30vw"
+            style={`object-position:${p.pos}`}
+          />
+        </button>
+      ))}
+
+      <!-- Eter: video a la izquierda en escritorio (alterna con el seminario); en celular, texto primero -->
+      <article id={eter.id} class="on-light tile tile-light col-span-6 lg:order-2 lg:col-span-5">
+        <h3 class="title">{eter.title}</h3>
+        <p class="rule">{eter.tag}</p>
+        <div class="body">
+          {eter.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </article>
+      <div class="tile tile-video col-span-6 flex lg:order-1 lg:col-span-7">
+        <EterShowcase />
+      </div>
+      {eterPhotos.map((p) => (
+        <button type="button" class="pic zoomable skeleton col-span-2 lg:order-3 lg:col-span-4" aria-label="Ampliar foto">
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={[320, 480, 640, 1080]}
+            quality={72}
+            sizes="(min-width: 1024px) 30vw, 30vw"
+            style={`object-position:${p.pos}`}
+          />
+        </button>
       ))}
     </div>
-  </article>
-  <button type="button" class="pic wide-pic zoomable skeleton col-span-6 lg:order-5 lg:col-span-7" aria-label="Ampliar foto">
-    <Image
-      src={seminarWide.src}
-      alt={seminarWide.alt}
-      widths={[480, 720, 1080, 1440]}
-      quality={72}
-      sizes="(min-width: 1024px) 55vw, 95vw"
-      style={`object-position:${seminarWide.pos}`}
-    />
-  </button>
-  {seminarRest.map((p) => (
-    <button type="button" class="pic zoomable skeleton col-span-2 lg:order-6 lg:col-span-4" aria-label="Ampliar foto">
-      <Image
-        src={p.src}
-        alt={p.alt}
-        widths={[320, 480, 640, 1080]}
-        quality={72}
-        sizes="30vw"
-        style={`object-position:${p.pos}`}
-      />
-    </button>
-  ))}
+  </section>
 </div>
 
-<!-- Vista ampliada: fotos de Mi recorrido en todas las pantallas, el resto solo en celular/tablet. Toque/clic para abrir, en cualquier lado (o Esc) para cerrar -->
+<!-- Vista ampliada: fotos de estas secciones en todas las pantallas, el resto solo en celular/tablet. Toque/clic para abrir, en cualquier lado (o Esc) para cerrar -->
 <dialog id="zoom" class="zoom" aria-label="Foto ampliada"></dialog>
 
 <script>
@@ -164,7 +236,7 @@ const eterPhotos = [
   document.querySelectorAll<HTMLElement>('.zoomable').forEach((b) =>
     b.addEventListener('click', () => {
       const img = b.querySelector('img');
-      // Las fotos de Mi recorrido (.pic) se amplían en todas las pantallas; el resto solo en celular/tablet
+      // Las fotos de estas secciones (.pic) se amplían en todas las pantallas; el resto solo en celular/tablet
       if (!img || (!small.matches && !b.classList.contains('pic'))) return;
       from = img;
       big.alt = img.alt;
@@ -227,6 +299,36 @@ const eterPhotos = [
     e.preventDefault();
     hide();
   });
+
+  // Video: portada con botón propio; al reproducir quedan los controles nativos
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+    const video = box.querySelector('video')!;
+    const play = box.querySelector('button')!;
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      play.hidden = true;
+      video.controls = true;
+      video.focus();
+      video.play().catch(() => {}); // si falla, quedan los controles nativos
+    });
+  });
+
+  // Fotos que se alternan: el temporizador es la animación CSS que llena el punto actual. Al terminar, pasa a la siguiente.
+  // Las pausas (mouse, foco de teclado en el índice, fuera de pantalla, foto ampliada) y el movimiento reducido se resuelven en el CSS.
+  document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((root) => {
+    const pics = [...root.querySelectorAll<HTMLElement>('.pic')];
+    const dots = [...root.querySelectorAll<HTMLElement>('.dot')];
+    const show = (i: number) => {
+      pics.forEach((p, j) => p.toggleAttribute('data-on', j === i));
+      dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+    };
+    dots.forEach((d, i) => {
+      d.addEventListener('animationend', () => show((i + 1) % dots.length));
+      d.addEventListener('click', () => show(i));
+    });
+    new IntersectionObserver(([e]) => root.toggleAttribute('data-inview', e.isIntersecting), { threshold: 0.4 }).observe(root);
+  });
 </script>
 
 <style>
@@ -263,11 +365,11 @@ const eterPhotos = [
   .tile-dark {
     background: linear-gradient(
       150deg,
-      color-mix(in srgb, var(--color-ink) 80%, transparent),
-      color-mix(in srgb, var(--color-ink) 55%, transparent)
+      color-mix(in srgb, var(--color-berry) 96%, transparent),
+      color-mix(in srgb, var(--color-berry) 82%, transparent)
     );
     color: var(--color-cream);
-    --accent: var(--color-gravel);
+    --accent: var(--color-sand);
     --edge: rgb(255 255 255 / 0.14);
     --sheen: rgb(255 255 255 / 0.09);
     --title-shadow: 0 2px 16px rgb(0 0 0 / 0.45);
@@ -300,6 +402,137 @@ const eterPhotos = [
   /* Foto apaisada del seminario: 16:9; en escritorio la card de al lado se estira a su alto */
   .wide-pic {
     aspect-ratio: 16 / 9;
+  }
+  /* Dos marcos del mismo tamaño: cada uno toma el ancho de su columna y su alto sale solo de su proporción */
+  .pair {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+  .teatro-pic {
+    width: 100%;
+    aspect-ratio: 7 / 10;
+  }
+  .video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--color-ink);
+  }
+  .video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .video-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .video-play[hidden] {
+    display: none;
+  }
+  .video-play:focus-visible {
+    outline-offset: -4px;
+  }
+  .video video:fullscreen {
+    object-fit: contain;
+  }
+  .cycle {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+  .cycle .pic {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.7s ease,
+      visibility 0.7s;
+  }
+  .cycle .pic[data-on] {
+    opacity: 1;
+    visibility: visible;
+  }
+  /* Índice: mismos puntos que el carrusel de Eter; el actual es una píldora que se llena */
+  .dots {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 1;
+    display: flex;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  }
+  .dot {
+    display: grid;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 2rem;
+    padding: 0 0.25rem;
+  }
+  .dot span {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 2px solid var(--color-cream);
+    border-radius: 999px;
+    overflow: hidden;
+    transition: width 0.3s;
+  }
+  .dot[aria-current='true'] span {
+    width: 1.75rem;
+  }
+  .dot i {
+    display: block;
+    height: 100%;
+    background: var(--color-cream);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .dot[aria-current='true'] i {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cycle .dot[aria-current='true'] i {
+      animation: fill 4s linear paused;
+    }
+    .cycle[data-inview]:not(:has(.dot:focus-visible)) .dot[aria-current='true'] i {
+      animation-play-state: running;
+    }
+    @media (hover: hover) {
+      .cycle:hover .dot[aria-current='true'] i {
+        animation-play-state: paused !important;
+      }
+    }
+    :global(body:has(dialog[open])) .cycle .dot[aria-current='true'] i {
+      animation-play-state: paused !important;
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @media (min-width: 640px) {
+    .cycle {
+      aspect-ratio: 9 / 16;
+    }
+  }
+  @media (min-width: 1024px) {
+    .pair {
+      gap: 1.75rem;
+    }
   }
   .pic :global(img) {
     position: absolute;
@@ -432,6 +665,26 @@ const eterPhotos = [
     font-size: 1.125rem;
     line-height: 1.625;
   }
+  /* Marcas: al pie de la card, separadas del texto por una línea fina */
+  .brands {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+  .brands p {
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-cream) 35%, transparent);
+    font-size: 1rem;
+  }
+  .brands ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 1rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
   @media (min-width: 768px) {
     .tile {
       padding: 1.5rem;
@@ -446,6 +699,25 @@ const eterPhotos = [
   @media (min-width: 1024px) {
     .title {
       font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+    }
+  }
+  /* Escritorio angosto: texto un punto más chico para que la card de MercadoLibre no supere el alto del video */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .body {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .brands {
+      padding-top: 0.75rem;
+    }
+    .brands p {
+      padding-top: 0.75rem;
+      font-size: 0.9375rem;
+    }
+    .brands ul {
+      margin-top: 0.5rem;
+      gap: 0.25rem 0.75rem;
+      font-size: 1.0625rem;
     }
   }
 </style>
